@@ -1,13 +1,13 @@
 #!/bin/sh
 # Build ONScripter for iOS and pack it for a host app as one static library,
-# out/ios/dist/libons_embed.a, whose only visible symbols are ons_embed.h's:
+# build/embed-ios/dist/libons_embed.a, whose only visible symbols are ons_embed.h's:
 # everything inside (ONScripter, SDL2 and add-ons, FreeType, Lua) is made
 # local, so it can't meet the host's other copies (another engine's SDL3, FreeType).
 #   platforms/embed/build-deps.sh ios   (once)
 #   platforms/embed/package.sh
 set -e
 cd "$(dirname "$0")/../.."
-BUILD=out/ios
+BUILD=build/embed-ios
 DIST=$BUILD/dist
 DEPS=thirdparty/out/ios/lib
 cmake -S platforms/embed -B $BUILD -G Ninja -DCMAKE_BUILD_TYPE=Release \

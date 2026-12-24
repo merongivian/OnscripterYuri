@@ -1,7 +1,7 @@
 # ONScripter embedded in a host app: a static library with ons_embed.h's interface (and a
 # Mac test program). SDL2 and add-ons come from build-deps.sh.
-#   cmake -S platforms/embed -B out/macos -G Ninja && cmake --build out/macos
-#   cmake -S platforms/embed -B out/ios -G Ninja -DCMAKE_SYSTEM_NAME=iOS ...
+#   cmake -S platforms/embed -B build/embed-macos -G Ninja && cmake --build build/embed-macos
+#   cmake -S platforms/embed -B build/embed-ios -G Ninja -DCMAKE_SYSTEM_NAME=iOS ...
 cmake_minimum_required(VERSION 3.16)
 project(ons_embed CXX C)
 set(CMAKE_CXX_STANDARD 17)
